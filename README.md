@@ -89,6 +89,7 @@ docs/brand-system.md            The design system as built, and what the convers
 docs/baseline-behavior.md       Approved interaction and consistency refinements
 docs/paper-thumbnails.md        How the Member research thumbnails are made
 docs/original-site-inventory.md What the old Squarespace site contained (historical record)
+_tools/publications/            PDF template and page generator for publications (not served)
 sitemap.xml, robots.txt         Update the sitemap when you add or remove a page
 ```
 
@@ -107,9 +108,10 @@ Each publication is written once in Markdown and turned into two things:
   copies the header, mobile menu and footer from `research/index.html`, so regenerate the
   publication pages after a menu or footer change.
 
-The template and the generator are not in this repo. Isaia has them. **Don't edit the
-generated pages by hand.** Change the Markdown, rebuild the PDF and regenerate the pages, or
-your edit is lost on the next run.
+Both live in [`_tools/publications/`](_tools/publications/README.md), with step-by-step
+instructions. The leading `_` keeps the folder off the live site. **Don't edit the generated
+pages by hand.** Change the Markdown, rebuild the PDF and regenerate the pages, or your edit is
+lost on the next run.
 
 *Trust, but Verify* exists in English, German and French. The reading page in each language
 links to the other two (`hreflang`), and each has its own PDF and link-preview image. The page
@@ -219,5 +221,3 @@ Member research thumbnails hosted on Squarespace, sources in publications) are n
 2. **Duplicate portraits.** Four team portraits exist twice under different names
    (`Lukas_Fluri.jpg` and `team-lukas-fluri.jpg`, and so on), about 220 KB. Worth deduping when
    someone touches the Home or About page.
-3. **Publication tools outside the repo.** The PDF template and `build_pages.py` live on
-   Isaia's machine. Moving them into the repo would let others regenerate the publication pages.

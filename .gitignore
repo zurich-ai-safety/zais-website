@@ -12,3 +12,7 @@ desktop.ini
 # Claude Design canvas export — 111 MB of source artboards and assets.
 # The converted pages in this repo are what ships; the export is reference only.
 temporary/
+
+# Publication tools: PDF build output and Python caches
+_tools/publications/pdf-template/out/
+__pycache__/

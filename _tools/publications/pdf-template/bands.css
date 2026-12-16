@@ -1,0 +1,47 @@
+/* --bands: plain inside pages, gradient band only beside the front page + Summary (right)
+   and Context (left). Appended after style.css by build.py --bands.
+   Text block stays 136 mm wide on every page, so line breaks match the every-page version. */
+@page {
+  margin: 26mm 37mm 26mm 37mm;
+  background: none;
+  @top-left-corner { content: none; }
+  @bottom-left-corner { content: none; }
+  @bottom-left { width: 116mm; }
+  @bottom-right {
+    content: counter(page, decimal-leading-zero);
+    font: 600 6.8pt "Inter"; letter-spacing: .14em; color: var(--accent);
+    vertical-align: top; padding-top: 8mm; width: 20mm; text-align: right;
+  }
+}
+@page :nth(5n+2), :nth(5n+3), :nth(5n+4), :nth(5n+5) { background: none; }
+@page band-right {
+  margin: 26mm 52mm 26mm 22mm;
+  background: url(assets/light/band-right.jpg) no-repeat -25mm -29mm / 216mm 303mm;
+  /* page number stays in the footer, as on plain pages */
+  @top-right-corner {
+    content: "Zurich\A AI Safety"; white-space: pre;
+    font: 600 9pt/1.15 "Geist", "Inter"; color: #fff;
+    text-align: left; vertical-align: top; padding: 12mm 0 0 24mm;
+  }
+}
+@page band-left {
+  margin: 26mm 22mm 26mm 52mm;
+  background: url(assets/light/page2.jpg) no-repeat -55mm -29mm / 216mm 303mm;
+  /* page number stays in the footer, as on plain pages */
+  @top-left-corner {
+    content: "Zurich\A AI Safety"; white-space: pre;
+    font: 600 9pt/1.15 "Geist", "Inter"; color: #fff;
+    text-align: left; vertical-align: top; padding: 12mm 0 0 6mm;
+  }
+}
+.front, section.band-right { page: band-right; }
+section.band-left { page: band-left; }
+section.band-left + section, section.band-right + section:not(.band-left) { break-before: page; }
+
+/* Running footer from headings with data-running (Key points, Annex), Isaia 15 Dec 2026.
+   Not set on body: WeasyPrint would reapply the body's value on every page. */
+body { string-set: none; }
+h2[data-running] { string-set: running attr(data-running); }
+
+/* Translations run longer: keep Key points on page 2 (Isaia, 16 Dec 2026). English unchanged. */
+html:not([lang^="en"]) section.band-right li { font-size: 9pt; margin-bottom: 1.6mm; }
