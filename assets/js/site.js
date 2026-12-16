@@ -429,6 +429,18 @@
       if (href.length > 1) href = href.replace(/\/+$/, '');
       if (href === here) a.setAttribute('data-nav-current', 'true');
     });
+    /* A dropdown counts as current when the page sits under one of its
+       entries. The marker goes on the label span, because the button itself
+       spans the full header height and the underline would fall below it. */
+    document.querySelectorAll('header [data-menu]').forEach(function (menu) {
+      var label = menu.querySelector(':scope > button > span');
+      if (!label) return;
+      var match = Array.prototype.some.call(menu.querySelectorAll('[data-dropdown] a[href^="/"]'), function (a) {
+        var href = a.getAttribute('href').replace(/\/+$/, '');
+        return href.length > 0 && (here === href || here.indexOf(href + '/') === 0);
+      });
+      if (match) label.setAttribute('data-nav-current', 'true');
+    });
   }
 
   /* Keyboard/click toggle for the desktop nav dropdowns (hover is CSS). */

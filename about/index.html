@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261005084139">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261215">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -53,7 +53,13 @@
 
 
         <a href="/about/" style="font-family:'Inter',sans-serif;font-size:15px;font-weight:400;color:#FFFFFF" data-hv="hv1">About us</a>
-        <a href="/research/" style="font-family:'Inter',sans-serif;font-size:15px;font-weight:400;color:#FFFFFF" data-hv="hv1">Research</a>
+        <div style="position:relative;align-self:stretch;min-height:80px;display:flex;align-items:center" data-menu="publications">
+          <button type="button" aria-expanded="false" aria-controls="publications-menu" style="font-family:'Inter',sans-serif;font-size:15px;font-weight:400;color:#FFFFFF;display:inline-flex;align-items:center;background:none;border:0;padding:0;cursor:pointer"><span style="display:inline-flex;align-items:center;gap:6px">Publications <span aria-hidden="true" style="font-size:10px;opacity:0.8">▾</span></span></button>
+            <div data-dropdown="publications" id="publications-menu" style="position:absolute;top:100%;left:50%;transform:translateX(-50%);padding-top:1px;z-index:60"><div style="background:#FFFFFF;border:1px solid rgba(2,5,34,0.14);min-width:252px;padding:8px 0;box-shadow:0 14px 34px rgba(42,17,8,0.2)">
+              <a href="/publications/" style="display:block;padding:11px 20px;font-family:'Inter',sans-serif;font-size:14px;color:#020522" data-hv="hv2">ZAIS publications</a>
+              <a href="/research/" style="display:block;padding:11px 20px;font-family:'Inter',sans-serif;font-size:14px;color:#020522" data-hv="hv2">Member research</a>
+            </div></div>
+        </div>
         <a href="https://luma.com/zais" target="_blank" rel="noopener noreferrer" style="font-family:'Inter',sans-serif;font-size:15px;font-weight:400;color:#FFFFFF" data-hv="hv1">Calendar &#8599;</a>
       </nav>
       <div style="justify-self:end;display:flex;align-items:center;gap:14px">
@@ -82,7 +88,9 @@
       <a href="/programmes/ai-safety-fundamentals/" class="mobile-nav-sublink">AI Safety Fundamentals</a>
       <a href="https://swissaisafetydays.ch" target="_blank" rel="noopener" class="mobile-nav-sublink">Swiss AI Safety Days &#8599;</a>
       <a href="/about/">About us</a>
-      <a href="/research/">Research</a>
+      <div class="mobile-nav-group">Publications</div>
+      <a href="/publications/" class="mobile-nav-sublink">ZAIS publications</a>
+      <a href="/research/" class="mobile-nav-sublink">Member research</a>
       <a href="https://luma.com/zais" target="_blank" rel="noopener noreferrer">Calendar &#8599;</a>
     </nav>
     <div class="mobile-nav-bottom-row"><a href="/get-involved/" class="mobile-nav-cta">Get Involved</a><button type="button" class="set-toggle" aria-pressed="false" aria-label="Switch background theme"><span class="set-toggle-dot"></span></button></div>
@@ -353,6 +361,17 @@
           <p style="font-size:15px;line-height:1.7;color:rgba(2,5,34,0.78);margin:0;text-wrap:pretty">Coefficient Giving funds ZAIS's first paid roles, backing the case for a permanent AI safety ecosystem in Zurich: a place where researchers and professionals can enter the field and pursue careers in AI safety.</p>
         </div>
       </li>
+      <li class="timeline-milestone">
+        <span class="timeline-node"></span>
+        <div class="timeline-copy">
+          <div class="timeline-meta">
+            <div style="width:36px;height:36px;border-radius:100px;background:#020522;display:flex;align-items:center;justify-content:center;flex:none"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#FFFFFF" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M12 2 20 7H4z"/></svg></div>
+            <div style="display:inline-block;background:#020522;color:#F7F3E7;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:0.08em;padding:5px 10px">6 Nov 2026</div>
+          </div>
+          <h3 data-reveal style="font-size:clamp(19px,2vw,24px);line-height:1.25;letter-spacing:-0.01em;font-weight:400;color:#020522;margin:0;text-wrap:pretty">Road to Geneva roundtable</h3>
+          <p style="font-size:15px;line-height:1.7;color:rgba(2,5,34,0.78);margin:0;text-wrap:pretty">25 people from the Federal Administration, ETH Zurich, EPFL, arms control, civil society and industry discussed at ETH Zurich how international AI agreements could be verified, ahead of the Geneva AI Summit. <a href="/publications/trust-but-verify/" data-hv="hv13" style="color:#020522;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px">Read the summary &#8594;</a></p>
+        </div>
+      </li>
       <li class="timeline-milestone timeline-milestone-accent">
         <span class="timeline-node"></span>
         <div class="timeline-copy">
@@ -496,7 +515,8 @@
         <div style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(247,243,231,0.5);margin-bottom:16px">Organisation</div>
         <div style="display:flex;flex-direction:column;gap:10px;font-size:14px">
           <a href="/about/" style="color:rgba(247,243,231,0.85)" data-hv="hv4">About us</a>
-          <a href="/research/" style="color:rgba(247,243,231,0.85)" data-hv="hv4">Research</a>
+          <a href="/publications/" style="color:rgba(247,243,231,0.85)" data-hv="hv4">ZAIS publications</a>
+          <a href="/research/" style="color:rgba(247,243,231,0.85)" data-hv="hv4">Member research</a>
           <a href="https://luma.com/zais" target="_blank" rel="noopener noreferrer" style="color:rgba(247,243,231,0.85)" data-hv="hv4">Luma Calendar &#8599;</a>
           <a href="/get-involved/" style="color:rgba(247,243,231,0.85)" data-hv="hv4">Get Involved</a>
         </div>
@@ -524,7 +544,7 @@
 
 </div>
 </div>
-<script src="/assets/js/site.js?v=20261005084139" defer></script>
+<script src="/assets/js/site.js?v=20261215" defer></script>
 
 </body>
 </html>

@@ -118,7 +118,9 @@ overflow and broken links or images:
 ```js
 (async () => {
   const pages = ['/','/about/','/get-involved/','/research/','/swiss-ai-safety-days/','/events/',
-                 '/ai-safety-fundamentals/','/ai-futures/'];
+                 '/ai-safety-fundamentals/','/ai-futures/','/publications/',
+                 '/publications/trust-but-verify/','/publications/trust-but-verify/de/',
+                 '/publications/trust-but-verify/fr/'];
   const f = document.createElement('iframe');
   f.style.cssText='position:fixed;inset:0;height:900px;opacity:0;pointer-events:none;z-index:-9;border:0';
   document.body.appendChild(f);
